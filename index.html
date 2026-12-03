@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <span class="pill">✨ SMART FOOD, PERSONALIZED FOR YOU</span>
+  <h1>Crave it.<br><em>We'll find it.</em></h1>
+  <p>Discover meals based on your mood, preferences and food goals.</p>
+  <form class="search" method="get"><input name="q" value="{{ q }}" placeholder="Search dosa, biryani, salad..."><button>Search Food</button></form>
+</section>
+{% if suggestions %}
+<section><div class="section-head"><div><span class="eyebrow">MADE FOR YOUR PROFILE</span><h2>Recommended for you</h2></div><a href="{{ url_for('food_profile') }}">Edit profile →</a></div>
+<div class="food-grid">
+{% for food in suggestions %}<article class="food-card"><div class="food-art">🍽️</div><div class="food-info"><span class="tag">{{ food.food_type }}</span><h3>{{ food.name }}</h3><p>{{ food.calories }} kcal · P {{ food.protein }}g · C {{ food.carbs }}g · F {{ food.fat }}g</p><div class="card-bottom"><b>₹{{ "%.0f"|format(food.price) }}</b><form method="post" action="{{ url_for('add_to_cart', food_id=food.id) }}"><button class="small-btn">Add +</button></form></div></div></article>{% endfor %}
+</div></section>{% endif %}
+<section><div class="section-head"><div><span class="eyebrow">EXPLORE THE MENU</span><h2>{% if q %}Search results{% else %}Popular food{% endif %}</h2></div></div>
+<div class="food-grid">
+{% for food in foods %}<article class="food-card"><div class="food-art">{{ "🥗" if food.category == "Healthy" else "🍛" if food.category == "South Indian" else "🍱" }}</div><div class="food-info"><span class="tag">{{ food.category }} · {{ food.food_type }}</span><h3>{{ food.name }}</h3><p>{{ food.calories }} kcal · Protein {{ food.protein }}g</p><div class="card-bottom"><b>₹{{ "%.0f"|format(food.price) }}</b><form method="post" action="{{ url_for('add_to_cart', food_id=food.id) }}"><button class="small-btn">Add +</button></form></div></div></article>{% else %}<p>No food items found. Try another search.</p>{% endfor %}
+</div></section>
+{% endblock %}

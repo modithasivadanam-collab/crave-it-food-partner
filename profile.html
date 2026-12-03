@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block title %}Food Profile{% endblock %}
+{% block content %}<section class="form-panel"><span class="eyebrow">PERSONALIZATION</span><h1>My Food Profile ⭐</h1><p>Choose preferences to personalize the menu suggestions.</p>
+<form method="post" class="profile-form">
+<label>Diet preference<select name="diet"><option {% if pref.diet=='Any' %}selected{% endif %}>Any</option><option {% if pref.diet=='Vegetarian' %}selected{% endif %}>Vegetarian</option><option {% if pref.diet=='Vegan' %}selected{% endif %}>Vegan</option></select></label>
+<label>Preferred cuisine<select name="cuisine"><option>Any</option><option {% if pref.cuisine=='South Indian' %}selected{% endif %}>South Indian</option><option {% if pref.cuisine=='Healthy' %}selected{% endif %}>Healthy</option><option {% if pref.cuisine=='North Indian' %}selected{% endif %}>North Indian</option></select></label>
+<label>Allergies / ingredients to avoid <small>(comma separated, e.g. peanut, paneer)</small><input name="allergies" value="{{ pref.allergies }}" placeholder="Enter ingredients to avoid"></label>
+<label>Daily calorie preference (kcal)<input type="number" name="calorie_goal" min="500" max="5000" value="{{ pref.calorie_goal }}"></label>
+<button class="primary">Save Food Profile</button></form></section>{% endblock %}

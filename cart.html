@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block title %}Cart{% endblock %}{% block content %}
+<section class="form-panel"><span class="eyebrow">YOUR SELECTION</span><h1>Your Cart 🛒</h1>
+{% if items %}<div class="cart-list">{% for item in items %}<div class="cart-row"><div><b>{{ item.food.name }}</b><small>Qty: {{ item.qty }} · ₹{{ "%.0f"|format(item.food.price) }} each</small></div><b>₹{{ "%.0f"|format(item.subtotal) }}</b><form method="post" action="{{ url_for('remove_from_cart', food_id=item.food.id) }}"><button class="remove">Remove</button></form></div>{% endfor %}</div>
+<div class="total"><span>Total</span><b>₹{{ "%.0f"|format(total) }}</b></div><form method="post" action="{{ url_for('checkout') }}"><button class="primary">Place Demo Order</button></form><p class="note">Demo checkout only — no real payment will be collected.</p>
+{% else %}<p>Your cart is empty. Explore the menu and add your favourite food.</p><a class="primary link-btn" href="{{ url_for('home') }}">Explore food</a>{% endif %}</section>{% endblock %}
